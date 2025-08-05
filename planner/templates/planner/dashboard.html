@@ -1,0 +1,22 @@
+<h1>My LC75 Tasks</h1>
+<a href="{% url 'planner:add_task' %}">Add New Task</a>
+<ul>
+  {% for task in tasks %}
+    <li>
+      <strong>{{ task.title }}</strong> ({{ task.topic }}) 
+      {% if task.completed %}
+        Completed
+      {% else %}
+        <form action="{% url 'planner:mark_complete' task.id %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Mark Complete</button>
+        </form>
+      {% endif %}
+      <br>
+      <a href="{{ task.link }}" target="_blank">Explanation/Notes</a>
+      <p>{{ task.description }}</p>
+    </li>
+  {% empty %}
+    <li>No tasks yet.</li>
+  {% endfor %}
+</ul>

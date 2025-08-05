@@ -1,0 +1,18 @@
+<h1>Study Groups</h1>
+<a href="{% url 'studygroups:create_group' %}">Create New Group</a>
+<ul>
+  {% for group in groups %}
+    <li>
+      <strong>{{ group.name }}</strong> ({{ group.timezone }}, {{ group.skill_level }})<br>
+      {{ group.description }}<br>
+      Members: {{ group.members.count }}
+      {% if user in group.members.all %}
+        <span>✅ Joined</span>
+      {% else %}
+        <a href="{% url 'studygroups:join_group' group.id %}">Join Group</a>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>No study groups yet.</li>
+  {% endfor %}
+</ul>
